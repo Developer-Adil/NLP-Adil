@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <div class="badge">Final Year Project</div>
+        <h1>AI-Based Resume Analyzer for ATS-Friendly Job Matching</h1>
+        <p>Upload your resume, paste a job description, and get ATS score, matched skills, missing skills, section feedback, and a downloadable PDF report.</p>
+        <div class="hero-actions">
+            <a href="#analyzer" class="btn primary">Analyze Resume</a>
+            <a href="#workflow" class="btn secondary">View Workflow</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="score-circle">82%</div>
+        <h3>ATS Match Score</h3>
+        <p>Keyword Coverage • Semantic Similarity • Section Completeness • Formatting</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div><strong>PDF/DOCX</strong><span>Resume Upload</span></div>
+    <div><strong>NLP</strong><span>Entity & Skill Extraction</span></div>
+    <div><strong>SQLite</strong><span>Analysis History</span></div>
+    <div><strong>PDF</strong><span>Report Download</span></div>
+</section>
+
+<section id="analyzer" class="panel analyzer">
+    <div class="section-heading">
+        <span>Resume Intelligence</span>
+        <h2>Analyze Your Resume</h2>
+        <p>Use a clear job description for better matching accuracy.</p>
+    </div>
+    <form class="upload-form" method="post" action="/analyze" enctype="multipart/form-data" onsubmit="showLoader()">
+        <label class="file-box">
+            <input type="file" name="resume" accept=".pdf,.docx,.txt" required>
+            <span class="file-icon">📄</span>
+            <strong>Choose Resume File</strong>
+            <small>Supported: PDF, DOCX, TXT</small>
+        </label>
+        <label class="jd-box">
+            <span>Job Description</span>
+            <textarea name="job_description" placeholder="Paste job description here... Example: Python Developer with FastAPI, SQL, Git, REST API, HTML, CSS, JavaScript skills." required></textarea>
+        </label>
+        <button class="btn primary full" type="submit">Start NLP Analysis</button>
+        <div id="loader" class="loader hidden">Analyzing resume, extracting skills, calculating score...</div>
+    </form>
+</section>
+
+<section id="features" class="features">
+    <div class="section-heading">
+        <span>Main Modules</span>
+        <h2>What This Website Does</h2>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card"><b>01</b><h3>Resume Upload</h3><p>Accepts PDF, DOCX and TXT resume files with validation.</p></div>
+        <div class="feature-card"><b>02</b><h3>Text Extraction</h3><p>Extracts raw resume text for NLP processing.</p></div>
+        <div class="feature-card"><b>03</b><h3>NLP Processing</h3><p>Cleans text, detects sections, contact details, and skills.</p></div>
+        <div class="feature-card"><b>04</b><h3>JD Matching</h3><p>Compares resume with job description using keyword and semantic logic.</p></div>
+        <div class="feature-card"><b>05</b><h3>ATS Score</h3><p>Calculates score using weighted factors from the report.</p></div>
+        <div class="feature-card"><b>06</b><h3>PDF Report</h3><p>Generates downloadable analysis report with suggestions.</p></div>
+    </div>
+</section>
+
+<section id="workflow" class="workflow panel">
+    <div class="section-heading">
+        <span>Pipeline</span>
+        <h2>NLP Powered Resume Workflow</h2>
+    </div>
+    <div class="steps">
+        <div>Upload Resume</div><span>→</span>
+        <div>Extract Text</div><span>→</span>
+        <div>Preprocess</div><span>→</span>
+        <div>Find Skills</div><span>→</span>
+        <div>Compare JD</div><span>→</span>
+        <div>Generate Report</div>
+    </div>
+</section>
+
+{% if history %}
+<section class="panel history-mini">
+    <div class="section-heading">
+        <span>Recent</span>
+        <h2>Latest Analysis</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <tr><th>Candidate</th><th>Email</th><th>Score</th><th>Date</th></tr>
+            {% for item in history %}
+            <tr><td>{{ item.candidate_name }}</td><td>{{ item.email }}</td><td>{{ item.ats_score }}%</td><td>{{ item.created_at }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
