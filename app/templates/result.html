@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="result-hero">
+    <div>
+        <span class="badge">Analysis Complete</span>
+        <h1>{{ profile.name }}</h1>
+        <p>{{ profile.email }} | {{ profile.phone }}</p>
+    </div>
+    <div class="score-card big">
+        <div class="score-circle">{{ analysis.ats_score }}%</div>
+        <h3>ATS Score</h3>
+        <a class="btn primary" href="/download/{{ match_id }}">Download PDF Report</a>
+    </div>
+</section>
+
+<section class="score-grid">
+    <div class="metric"><b>{{ analysis.keyword_score }}%</b><span>Keyword Coverage</span></div>
+    <div class="metric"><b>{{ analysis.semantic_score }}%</b><span>Semantic Similarity</span></div>
+    <div class="metric"><b>{{ analysis.section_score }}%</b><span>Section Completeness</span></div>
+    <div class="metric"><b>{{ analysis.format_score }}%</b><span>Formatting Readability</span></div>
+</section>
+
+<section class="result-grid">
+    <div class="panel">
+        <h2>Extracted Profile</h2>
+        <p><strong>Name:</strong> {{ profile.name }}</p>
+        <p><strong>Email:</strong> {{ profile.email }}</p>
+        <p><strong>Phone:</strong> {{ profile.phone }}</p>
+        <p><strong>Sections Found:</strong> {{ profile.sections|join(', ') if profile.sections else 'No major sections detected' }}</p>
+    </div>
+    <div class="panel">
+        <h2>Resume Summary</h2>
+        <p>{{ profile.summary }}</p>
+    </div>
+</section>
+
+<section class="result-grid">
+    <div class="panel">
+        <h2>Detected Resume Skills</h2>
+        <div class="chips">
+            {% for skill in profile.skills %}<span>{{ skill }}</span>{% endfor %}
+            {% if not profile.skills %}<p>No skills detected.</p>{% endif %}
+        </div>
+    </div>
+    <div class="panel">
+        <h2>Required Job Skills</h2>
+        <div class="chips">
+            {% for skill in analysis.job_skills %}<span>{{ skill }}</span>{% endfor %}
+            {% if not analysis.job_skills %}<p>No known skills detected in JD.</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="result-grid">
+    <div class="panel success">
+        <h2>Matched Skills</h2>
+        <div class="chips">
+            {% for skill in analysis.matched_skills %}<span>{{ skill }}</span>{% endfor %}
+            {% if not analysis.matched_skills %}<p>No direct matched skills found.</p>{% endif %}
+        </div>
+    </div>
+    <div class="panel danger">
+        <h2>Missing Skills</h2>
+        <div class="chips">
+            {% for skill in analysis.missing_skills %}<span>{{ skill }}</span>{% endfor %}
+            {% if not analysis.missing_skills %}<p>No major missing skills found.</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="panel suggestions">
+    <h2>Improvement Suggestions</h2>
+    <ul>
+        {% for suggestion in analysis.suggestions %}
+        <li>{{ suggestion }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
