@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel page-panel">
+    <div class="section-heading">
+        <span>Saved in SQLite</span>
+        <h2>Analysis History</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Candidate</th><th>Email</th><th>ATS Score</th><th>Date</th><th>Report</th></tr>
+            {% for item in history %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.candidate_name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.ats_score }}%</td>
+                <td>{{ item.created_at }}</td>
+                <td><a href="/download/{{ item.id }}">Download</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}
